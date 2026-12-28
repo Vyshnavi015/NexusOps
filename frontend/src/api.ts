@@ -1,6 +1,10 @@
 import type {
   AnalyticsSummary,
+  AssistantQueryResponse,
   DatasetManifest,
+  DeploymentPlanPreview,
+  DeploymentRecord,
+  DeploymentRequestInput,
   FindingsPayload,
   HealthPayload,
   MonitoringSummary,
@@ -12,6 +16,7 @@ import type {
   ServiceRecord,
   ServiceSyncResult,
   ServiceUpdateInput,
+  TemplateDescriptor,
 } from './types';
 
 export class ApiError extends Error {
@@ -114,4 +119,34 @@ export const api = {
 
   getMonitoringSummary: () =>
     request<ProvenanceEnvelope<MonitoringSummary>>('/api/v1/monitoring/summary'),
+
+  queryAssistant: (query: string) =>
+    request<ProvenanceEnvelope<AssistantQueryResponse>>('/api/v1/assistant/query', {
+      method: 'POST',
+      body: JSON.stringify({ query }),
+    }),
+
+  listTemplates: () =>
+    request<ProvenanceEnvelope<TemplateDescriptor[]>>('/api/v1/templates'),
+
+  previewDeployment: (payload: DeploymentRequestInput) =>
+    request<ProvenanceEnvelope<DeploymentPlanPreview>>('/api/v1/deployments/preview', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  listDeployments: () =>
+    request<ProvenanceEnvelope<DeploymentRecord[]>>('/api/v1/deployments'),
+
+  createDeployment: (payload: DeploymentRequestInput) =>
+    request<ProvenanceEnvelope<DeploymentRecord>>('/api/v1/deployments', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  approveDeployment: (deploymentId: string) =>
+    request<ProvenanceEnvelope<DeploymentRecord>>(
+      `/api/v1/deployments/${encodeURIComponent(deploymentId)}/approve`,
+      { method: 'POST' },
+    ),
 };

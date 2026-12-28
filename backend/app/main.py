@@ -7,6 +7,8 @@ from typing import AsyncIterator
 from fastapi import FastAPI
 
 from app.api.analytics import router as analytics_router
+from app.api.assistant import router as assistant_router
+from app.api.deployments import router as deployments_router
 from app.api.health import router as health_router
 from app.api.monitoring import router as monitoring_router
 from app.api.services import router as services_router
@@ -58,6 +60,8 @@ def create_app() -> FastAPI:
     application.include_router(monitoring_router)
     application.include_router(services_router, prefix=settings.api_prefix)
     application.include_router(analytics_router, prefix=settings.api_prefix)
+    application.include_router(assistant_router, prefix=settings.api_prefix)
+    application.include_router(deployments_router, prefix=settings.api_prefix)
     return application
 
 

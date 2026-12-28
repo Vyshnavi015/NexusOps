@@ -1,12 +1,14 @@
 import type { ReactNode } from 'react';
 import { NavLink } from 'react-router-dom';
-import { Activity, BarChart3, Boxes, LayoutDashboard, Server } from 'lucide-react';
+import { Activity, BarChart3, Bot, Boxes, LayoutDashboard, Rocket, Server } from 'lucide-react';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Overview', icon: LayoutDashboard, end: true },
   { to: '/services', label: 'Service Catalog', icon: Boxes, end: false },
   { to: '/analytics', label: 'Resource Intelligence', icon: BarChart3, end: false },
   { to: '/monitoring', label: 'Live Monitoring', icon: Activity, end: false },
+  { to: '/assistant', label: 'AI Assistant', icon: Bot, end: false },
+  { to: '/deployments', label: 'Self-Service Deploy', icon: Rocket, end: false },
 ];
 
 export function Layout({ children }: { children: ReactNode }) {

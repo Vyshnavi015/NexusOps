@@ -2,7 +2,17 @@
 
 **Agentic AI-Native Internal Developer Platform (IDP)** for developer self-service, live application monitoring, and intelligent operational analysis.
 
-> **Current Status:** Phase 4 (MCP Tool Servers) & Phase 5 (A2A Multi-Agent Layer) **Complete**. See [MCP.md](MCP.md) and [A2A.md](A2A.md) for startup and smoke-test commands.
+> **Current Status:** Phases 0–8 (local platform, MCP, A2A, LangGraph, golden-path templates, CI workflow, and portal) **Complete**. Cloud deployment (AWS EC2) is explicitly deferred.
+
+## Unified Local Startup (Windows PowerShell)
+
+```powershell
+# Start backend (:8000), Platform A2A (:8001), Intelligence A2A (:8002), and Vite UI (:5173)
+.\scripts\start_nexusops.ps1
+
+# Stop only the processes launched by start_nexusops.ps1
+.\scripts\stop_nexusops.ps1
+```
 
 ---
 

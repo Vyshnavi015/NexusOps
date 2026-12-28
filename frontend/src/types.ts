@@ -265,3 +265,74 @@ export interface MonitoringSummary {
   metric_semantics: Record<string, string>;
   prometheus_endpoint: string;
 }
+
+export interface AgentExecutionStep {
+  step: string;
+  status: string;
+  duration_ms: number;
+  detail: string | null;
+}
+
+export interface AssistantQueryResponse {
+  query: string;
+  selected_workflow: string;
+  llm_mode: string;
+  llm_provider: string;
+  llm_calls_made: number;
+  summary: string;
+  findings: string[];
+  evidence: Record<string, unknown>;
+  recommendations: string[];
+  limitations: string[];
+  provenances: string[];
+  execution_trace: AgentExecutionStep[];
+  total_duration_ms: number;
+}
+
+export interface TemplateDescriptor {
+  id: 'python-fastapi' | 'nodejs-app' | 'react-static';
+  name: string;
+  description: string;
+  default_port: number;
+  health_path: string;
+  artifacts: string[];
+}
+
+export interface DeploymentArtifactBundle {
+  dockerfile: string;
+  docker_compose: string;
+  github_actions_ci: string;
+}
+
+export interface DeploymentRequestInput {
+  template_id: 'python-fastapi' | 'nodejs-app' | 'react-static';
+  service_name: string;
+  environment: 'development' | 'staging' | 'production';
+  port: number;
+  health_path: string;
+  replicas: number;
+}
+
+export interface DeploymentPlanPreview {
+  request: DeploymentRequestInput;
+  steps: string[];
+  artifacts: DeploymentArtifactBundle;
+  execution_note: string;
+}
+
+export interface DeploymentRecord {
+  id: string;
+  template_id: string;
+  service_name: string;
+  environment: string;
+  port: number;
+  health_path: string;
+  replicas: number;
+  status: string;
+  approved: boolean;
+  approved_at: string | null;
+  execution_note: string;
+  created_at: string;
+  updated_at: string;
+  artifacts: DeploymentArtifactBundle;
+}

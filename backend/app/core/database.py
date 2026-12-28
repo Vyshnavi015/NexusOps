@@ -34,6 +34,23 @@ CREATE TABLE IF NOT EXISTS github_repo_cache (
     provenance TEXT NOT NULL,
     source_reference TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS deployments (
+    id TEXT PRIMARY KEY,
+    template_id TEXT NOT NULL,
+    service_name TEXT NOT NULL,
+    environment TEXT NOT NULL,
+    port INTEGER NOT NULL,
+    health_path TEXT NOT NULL,
+    replicas INTEGER NOT NULL,
+    status TEXT NOT NULL,
+    approved INTEGER NOT NULL DEFAULT 0,
+    approved_at TEXT,
+    artifacts_json TEXT NOT NULL,
+    execution_note TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
 """
 
 

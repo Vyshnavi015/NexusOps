@@ -36,6 +36,9 @@ class Settings(BaseSettings):
     alibaba_raw_dir: str = "data/alibaba_2021"
     alibaba_processed_dir: str = "data/processed"
 
+    gemini_api_key: Optional[str] = None
+    gemini_model: str = "gemini-2.5-flash"
+
     @property
     def resolved_db_path(self) -> Path:
         """Resolve relative SQLite paths against the repository root."""
