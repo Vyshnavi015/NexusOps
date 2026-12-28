@@ -9,9 +9,9 @@ Last updated: `2026-12-28`
 | **Phase 0** | Workspace Inspection, Architecture & Documentation | **Completed** | Pushed to `origin/main` (`817974c`) |
 | **Phase 1** | Backend Foundation & Live GitHub Service Catalog | **Completed** | Pushed to `origin/main` (`aed1f6b`), `27 passed` |
 | **Phase 2** | Real Production Dataset & Operational Analytics | **Completed** | Pushed to `origin/main` (`a2c8350`), `34 passed` |
-| **Phase 3** | Developer Portal & Live Operational Monitoring | **Completed** | `pip check` clean, `38 passed` (`pytest`), `tsc --noEmit && vite build` passed |
-| **Phase 4** | Alibaba Microservices 2021 Data Pipeline (Pandas/NumPy) | Not Started | Real trace subset ingested, processed summaries generated, provenance tagged |
-| **Phase 5** | MCP Servers (GitHub, Telemetry, Analytics) | Not Started | Real MCP Python SDK servers verified via MCP client calls |
+| **Phase 3** | Developer Portal & Live Operational Monitoring | **Completed** | Pushed to `origin/main` (`b51e58d`), `38 passed`, frontend build passed |
+| **Phase 4** | MCP Tool Servers (GitHub, Telemetry, Analytics) | **Completed** | `mcp==2.4.1`, all 11 tools verified via real stdio `ClientSession` (`list_tools` & `call_tool`) |
+| **Phase 5** | A2A Multi-Agent Layer (Platform, Intelligence, Supervisor) | **Completed (with noted SDK runtime issue)** | `a2a-sdk==1.4.1`, Agent Cards verified via `/.well-known/agent-card.json`; see smoke test notes |
 | **Phase 6** | Multi-Agent System (LangGraph + A2A Python SDK) | Not Started | Supervisor ↔ Platform/Intelligence real A2A calls + Agent Cards verified |
 | **Phase 7** | React + Vite Frontend Dashboard & Integration | Not Started | All 5 views connected to real APIs with provenance badges, production build passes |
 | **Phase 8** | Docker Compose, GitHub Actions CI & Optional AWS EC2 | Not Started | Compose stack boots end-to-end, CI workflow green, optional EC2 notes verified |
@@ -100,6 +100,23 @@ Last updated: `2026-12-28`
 - Created (backend): `backend/app/core/metrics.py`, `backend/app/models/monitoring.py`, `backend/app/api/monitoring.py`, `backend/tests/test_monitoring.py`
 - Created (frontend): `frontend/{package.json,package-lock.json,tsconfig.json,vite.config.ts,index.html}`, `frontend/src/{main.tsx,App.tsx,index.css,types.ts,api.ts}`, `frontend/src/components/{Layout.tsx,ProvenanceBadge.tsx,StatusViews.tsx}`, `frontend/src/pages/{OverviewPage.tsx,ServiceCatalogPage.tsx,ResourceIntelligencePage.tsx,LiveMonitoringPage.tsx}`
 - Modified: `backend/requirements.txt`, `backend/app/main.py`, `PROGRESS.md`, `README.md`
+
+---
+
+## Phase 4 & Phase 5 — Completed Checklist
+
+- [x] Verified Git status clean and `HEAD == origin/main` (`b51e58dd86b1ec1cad2b276adb561571c0f4d904`).
+- [x] Installed `mcp==2.4.1` and `a2a-sdk==1.4.1` in `.venv` (Python `3.13.4`); pinned in `backend/requirements.txt`; `pip check` clean.
+- [x] Implemented 3 read-only FastMCP stdio servers (`github_mcp`, `telemetry_mcp`, `analytics_mcp`) sharing `mcp_servers/common.py`.
+- [x] Verified all **11 MCP tools** via real `ClientSession` (`initialize`, `list_tools`, `call_tool`) against real GitHub metadata, live telemetry, and 35,000 Alibaba 2021 records.
+- [x] Implemented Platform Agent (`:8001`), Intelligence Agent (`:8002`), and deterministic Supervisor Agent using official `a2a-sdk==1.4.1` (`AgentCard`, `DefaultRequestHandler`, `InMemoryTaskStore`, `TaskUpdater`, `ClientFactory`, `A2ACardResolver`).
+- [x] Verified both Agent Cards at `/.well-known/agent-card.json` and bounded unavailable-agent error handling.
+- [x] Ran consolidated `pytest backend/tests -v` → **43 passed, 1 warning in 29.42s**.
+- [x] Created `MCP.md`, `A2A.md`, and reusable smoke test `scripts/smoke_test_mcp_a2a.py`.
+
+### Phase 4 & Phase 5 Created / Modified Files
+- Created: `MCP.md`, `A2A.md`, `mcp_servers/common.py`, `mcp_servers/{github_mcp,telemetry_mcp,analytics_mcp}/server.py`, `agents/common.py`, `agents/platform/server.py`, `agents/intelligence/server.py`, `agents/supervisor/supervisor.py`, `scripts/smoke_test_mcp_a2a.py`, `backend/tests/test_mcp_a2a.py`
+- Modified: `backend/requirements.txt`, `PROGRESS.md`, `README.md`, `ARCHITECTURE.md`
 
 ---
 

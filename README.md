@@ -2,7 +2,7 @@
 
 **Agentic AI-Native Internal Developer Platform (IDP)** for developer self-service, live application monitoring, and intelligent operational analysis.
 
-> **Current Status:** Phase 3 (Developer Portal & Live Operational Monitoring) **Complete**. MCP servers, A2A multi-agent system, deployment templates, and Docker Compose are scheduled in subsequent phases.
+> **Current Status:** Phase 4 (MCP Tool Servers) & Phase 5 (A2A Multi-Agent Layer) **Complete**. See [MCP.md](MCP.md) and [A2A.md](A2A.md) for startup and smoke-test commands.
 
 ---
 

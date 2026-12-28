@@ -152,8 +152,8 @@ sequenceDiagram
 NexusOps uses the **MCP Python SDK** to decouple agents from raw APIs, filesystems, and database queries.
 
 ### Server Design & Transport
-- **Local development**: `stdio` transport or local HTTP (`streamable-http`) managed cleanly per server. Using `streamable-http` in Docker Compose allows agents and servers to run as independent processes/containers; `stdio` works cleanly for zero-port local development. The exact transport mode will be selected and locked in Phase 5 based on the installed `mcp` SDK version.
-- Each server is intentionally small, typed, and stateless where possible.
+- **Local development**: All three MCP servers (`github_mcp`, `telemetry_mcp`, `analytics_mcp`) use **stdio** transport via `mcp==2.4.1` (`MCPServer`) and a shared read-only HTTP client (`mcp_servers/common.py`).
+- Each server is intentionally small, typed, and read-only.
 
 ### Tool Envelope Contract
 Every MCP tool returns a consistent JSON structure:
