@@ -1,0 +1,95 @@
+# NexusOps
+
+**Agentic AI-Native Internal Developer Platform (IDP)** for developer self-service, live application monitoring, and intelligent operational analysis.
+
+> **Current Status:** Phase 0 (Foundation & Documentation) **Complete**. Application features, dependencies, and datasets have not been implemented/installed yet.
+
+---
+
+## Capabilities (Target Scope)
+
+1. **Application Service Catalog** — SQLite-backed catalog enriched with real repository metadata from the GitHub REST API.
+2. **Self-Service Deployment** — Parameterized, reusable deployment templates with validation and deployment audit tracking.
+3. **Live Monitoring & Health** — FastAPI `/health` and `/metrics` endpoints, Prometheus scraping, and local/Docker telemetry.
+4. **Multi-Agent Collaboration (A2A)** — **Supervisor**, **Platform**, and **Intelligence** agents orchestrated with **LangGraph** and communicating via the **A2A Python SDK**.
+5. **Tool & Data Integration (MCP)** — Dedicated **MCP Python SDK** servers wrapping GitHub REST API, Prometheus/local telemetry, and historical workload analytics.
+6. **Historical Production Workload Analysis** — Real production trace processing with **Pandas** and **NumPy** using [Alibaba Cluster Trace Microservices v2021](https://github.com/alibaba/clusterdata/tree/master/cluster-trace-microservices-v2021).
+
+---
+
+## Technology Stack
+
+- **Frontend:** React, Vite
+- **Backend:** Python, FastAPI
+- **Database:** SQLite
+- **Data Processing:** Pandas, NumPy
+- **Agent Orchestration:** LangGraph
+- **Agent Communication:** A2A Python SDK
+- **Tool Integration:** MCP Python SDK
+- **LLM:** Gemini or Groq (free tier)
+- **Monitoring:** Prometheus
+- **Packaging & CI:** Docker Compose, GitHub Actions (optional final deployment on AWS EC2)
+
+---
+
+## Repository Structure
+
+```text
+NexusOps/
+├── frontend/                  # React + Vite dashboard
+├── backend/                   # FastAPI REST API, SQLite models, services, tests
+│   ├── app/
+│   │   ├── api/
+│   │   ├── core/
+│   │   ├── models/
+│   │   └── services/
+│   └── tests/
+├── agents/                    # LangGraph orchestration & A2A agents
+│   ├── supervisor/
+│   ├── platform/
+│   └── intelligence/
+├── mcp_servers/               # MCP Python SDK servers
+│   ├── github_mcp/
+│   ├── telemetry_mcp/
+│   └── analytics_mcp/
+├── templates/                 # Reusable self-service deployment templates
+├── monitoring/                # Prometheus configuration
+├── data/
+│   ├── alibaba_2021/          # Raw Alibaba 2021 trace subset (gitignored)
+│   ├── fixtures/              # Tracked test fixtures only
+│   └── processed/             # Derived aggregates (gitignored)
+├── infra/docker/              # Dockerfiles & Docker Compose
+├── .github/workflows/         # GitHub Actions CI
+├── ARCHITECTURE.md            # Component, data flow, A2A & MCP design
+├── PROGRESS.md                # Phase-by-phase tracker & env verification
+├── REQUIREMENTS.md            # Finalized scope, constraints & requirements
+└── .gitignore
+```
+
+---
+
+## Data Provenance Policy
+
+NexusOps **never fabricates operational data**. Every output explicitly distinguishes:
+
+- `live_telemetry` — GitHub REST API, app `/health` & `/metrics`, Prometheus, local/Docker metrics.
+- `historical_production` — Alibaba Microservices 2021 production trace dataset.
+- `test_fixture` — Static payloads used solely for automated tests.
+
+---
+
+## Documentation
+
+- [REQUIREMENTS.md](REQUIREMENTS.md) — Finalized scope, functional/non-functional requirements, constraints, and verified environment.
+- [ARCHITECTURE.md](ARCHITECTURE.md) — Component responsibilities, data flows, A2A and MCP integration design.
+- [PROGRESS.md](PROGRESS.md) — Phase-by-phase tracker, blockers, and Phase 1 readiness checklist.
+
+---
+
+## Verified Local Environment (Phase 0)
+
+- **OS:** Windows (`10.0.26300.0`)
+- **Python:** `3.13.4` (`pip 26.2.1`)
+- **Node.js / npm:** `v20.19.2` / `10.8.2`
+- **Git:** `2.45.2.windows.1`
+- **Docker / Docker Compose:** Not installed or not on `PATH` (see [PROGRESS.md](PROGRESS.md) blocker `B-1`)
