@@ -2,7 +2,7 @@
 
 **Agentic AI-Native Internal Developer Platform (IDP)** for developer self-service, live application monitoring, and intelligent operational analysis.
 
-> **Current Status:** Phase 0 (Foundation & Documentation) **Complete**. Application features, dependencies, and datasets have not been implemented/installed yet.
+> **Current Status:** Phase 1 (Backend Foundation & Live GitHub Service Catalog) **Complete**. Frontend, MCP, A2A, monitoring, and Alibaba dataset pipelines are scheduled in Phases 2–8.
 
 ---
 
@@ -72,9 +72,56 @@ NexusOps/
 
 NexusOps **never fabricates operational data**. Every output explicitly distinguishes:
 
-- `live_telemetry` — GitHub REST API, app `/health` & `/metrics`, Prometheus, local/Docker metrics.
+- `live_api` — Live responses from external REST APIs (e.g., GitHub REST API; cached responses marked `cache_status: "hit"`).
+- `live_telemetry` — App `/health` & `/metrics`, SQLite catalog state, Prometheus, local/Docker metrics.
 - `historical_production` — Alibaba Microservices 2021 production trace dataset.
 - `test_fixture` — Static payloads used solely for automated tests.
+
+---
+
+## Phase 1 Quickstart (Backend)
+
+### 1. Create virtual environment and install dependencies
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\pip.exe install -r backend\requirements.txt
+```
+
+Optional: copy `.env.example` to `.env` and add a `GITHUB_TOKEN` for higher GitHub REST API rate limits (unauthenticated public repository access works without a token).
+
+### 2. Start the FastAPI backend
+
+```powershell
+.\.venv\Scripts\uvicorn.exe app.main:app --app-dir backend --host 127.0.0.1 --port 8000 --reload
+```
+
+- Swagger UI: `http://127.0.0.1:8000/docs`
+- ReDoc: `http://127.0.0.1:8000/redoc`
+
+### 3. Run automated tests
+
+```powershell
+.\.venv\Scripts\pytest.exe backend/tests -v
+```
+
+### 4. Example API calls
+
+```powershell
+# Health check
+curl.exe http://127.0.0.1:8000/health
+
+# Register a public GitHub repository
+curl.exe -X POST http://127.0.0.1:8000/api/v1/services `
+  -H "Content-Type: application/json" `
+  -d '{"name":"NexusOps","github_repo_url":"https://github.com/Vyshnavi015/NexusOps"}'
+
+# List services
+curl.exe http://127.0.0.1:8000/api/v1/services
+
+# Sync repository metadata (uses 300s TTL cache; append ?force=true to bypass)
+curl.exe -X POST http://127.0.0.1:8000/api/v1/services/<SERVICE_ID>/sync
+```
 
 ---
 

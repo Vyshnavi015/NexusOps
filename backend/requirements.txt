@@ -1,0 +1,8 @@
+# NexusOps Phase 1 Backend Dependencies (verified on Python 3.13.4)
+fastapi==0.169.1
+uvicorn==0.58.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+httpx==0.29.0
+python-dotenv==1.2.5
+pytest==9.2.0

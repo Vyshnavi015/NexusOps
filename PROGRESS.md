@@ -6,8 +6,8 @@ Last updated: `2026-12-28`
 
 | Phase | Title | Status | Gate / Verification |
 |---|---|---|---|
-| **Phase 0** | Workspace Inspection, Architecture & Documentation | **Completed** | Env checked, directory layout & core docs created |
-| **Phase 1** | Backend Core, SQLite Schema & Service Catalog (GitHub API) | Not Started | FastAPI `/health`, SQLite migrations/init, real GitHub sync, tests pass |
+| **Phase 0** | Workspace Inspection, Architecture & Documentation | **Completed** | Pushed to `origin/main` (`817974c`) |
+| **Phase 1** | Backend Foundation & Live GitHub Service Catalog | **Completed** | `pip check` clean, `27 passed` (`pytest`), live GitHub smoke test verified on `Vyshnavi015/NexusOps` |
 | **Phase 2** | Self-Service Deployment Engine & Reusable Templates | Not Started | Template validation/render API, deployment audit records in SQLite, tests pass |
 | **Phase 3** | Monitoring Stack (Prometheus & Live Telemetry) | Not Started | `/metrics` scraped by Prometheus, real queries verified (Docker metrics if Docker installed) |
 | **Phase 4** | Alibaba Microservices 2021 Data Pipeline (Pandas/NumPy) | Not Started | Real trace subset ingested, processed summaries generated, provenance tagged |
@@ -33,6 +33,36 @@ Last updated: `2026-12-28`
 
 ---
 
+## Phase 1 — Completed Checklist
+
+- [x] Verified Phase 0 commit (`817974c92756541f985118d7bb6773cde827b228`) matched local `origin/main`.
+- [x] Created `.venv` with Python `3.13.4`.
+- [x] Installed only Phase 1 dependencies (`fastapi`, `uvicorn`, `pydantic`, `pydantic-settings`, `httpx`, `python-dotenv`, `pytest`) and pinned verified versions in `backend/requirements.txt`.
+- [x] Verified dependency compatibility (`pip check` → `No broken requirements found.`).
+- [x] Implemented FastAPI backend foundation (`config.py`, `database.py`, `logging.py`, `errors.py`, `provenance.py`, `main.py`, `.env.example`).
+- [x] Implemented SQLite schema (`services` + `github_repo_cache`) with parameterized SQL queries and case-insensitive duplicate repo prevention.
+- [x] Implemented official GitHub REST API client (`httpx`, strict `github.com` / `api.github.com` validation, optional `GITHUB_TOKEN`, timeouts, 300s TTL cache, explicit failure handling with zero fabricated data).
+- [x] Implemented endpoints: `GET /health`, `GET /api/v1/services`, `POST /api/v1/services`, `GET /api/v1/services/{service_id}`, `PATCH /api/v1/services/{service_id}`, `DELETE /api/v1/services/{service_id}`, `POST /api/v1/services/{service_id}/sync`.
+- [x] Ran automated test suite: `pytest backend/tests -v` → **27 passed, 1 warning in 2.18s** (`StarletteDeprecationWarning` regarding `httpx` / `httpx2` in Starlette's `TestClient`).
+- [x] Ran real GitHub integration smoke test against `https://github.com/Vyshnavi015/NexusOps` (temp SQLite DB):
+  - `GET /health` → `200 OK` (`provenance: live_telemetry`, `database_status: healthy`)
+  - `POST /api/v1/services` → `201 Created` (`provenance: live_api`, `cache_status: live`, fetched commit `817974c92756541f985118d7bb6773cde827b228`, branch `main`, visibility `public`)
+  - `GET /api/v1/services/{id}` → `200 OK` (`provenance: live_api`, `cache_status: hit`)
+  - `POST /api/v1/services/{id}/sync` → `200 OK` (`provenance: live_api`, `cache_status: hit`, `synced: true`)
+- [x] Updated `PROGRESS.md`, `README.md`, and `ARCHITECTURE.md` (added `live_api` provenance classification).
+
+### Phase 1 Created / Modified Files
+- Created: `.env.example`, `backend/requirements.txt`
+- Created: `backend/app/__init__.py`, `backend/app/main.py`
+- Created: `backend/app/core/{__init__.py,config.py,database.py,errors.py,logging.py,provenance.py}`
+- Created: `backend/app/models/{__init__.py,service.py}`
+- Created: `backend/app/services/{__init__.py,github_client.py,service_catalog.py}`
+- Created: `backend/app/api/{__init__.py,health.py,services.py}`
+- Created: `backend/tests/{__init__.py,conftest.py,test_health.py,test_github_client.py,test_services_api.py}`
+- Modified: `ARCHITECTURE.md`, `PROGRESS.md`, `README.md`
+
+---
+
 ## Verified Environment Snapshot (2026-12-28)
 
 | Check | Command | Result |
@@ -52,22 +82,16 @@ Last updated: `2026-12-28`
 
 | ID | Issue | Impact | Severity | Mitigation / Required Action |
 |---|---|---|---|---|
-| **B-1** | Docker & Docker Compose not installed | Blocks Docker container metrics (Phase 3) and Docker Compose runtime/packaging (Phase 8). | Medium (not blocking Phase 1) | Install Docker Desktop before Phase 3 (if collecting Docker stats) and Phase 8. For Phase 3 without Docker, Prometheus can run via local binary against host/app `/metrics`. |
-| **B-2** | Python `3.13.4` wheel compatibility | Newer Python version occasionally lags prebuilt wheels for some AI/data packages. | Low | Verify `fastapi`, `pandas`, `numpy`, `langgraph`, `mcp`, `a2a-sdk` install cleanly in a `.venv` in Phase 1 (fall back to Python 3.12 if any wheel fails). |
-| **B-3** | Free-tier LLM API key not yet configured | Needed in Phase 6 for LangGraph synthesis/routing. | Low | Provide `GEMINI_API_KEY` or `GROQ_API_KEY` in `.env` before Phase 6; keep earlier phases LLM-free. |
+| **B-1** | Docker & Docker Compose not installed | Blocks Docker container metrics (Phase 3) and Docker Compose runtime/packaging (Phase 8). | Medium (not blocking Phase 2) | Install Docker Desktop before Phase 3 (if collecting Docker stats) and Phase 8. |
+| **B-2** | Python `3.13.4` wheel compatibility | Phase 1 backend deps installed cleanly with no broken requirements. Still verify `pandas`, `numpy`, `langgraph`, `mcp`, `a2a-sdk` in later phases. | Low | Check wheel availability when installing Phase 4–6 dependencies. |
+| **B-3** | Free-tier LLM API key not yet configured | Needed in Phase 6 for LangGraph synthesis/routing. | Low | Provide `GEMINI_API_KEY` or `GROQ_API_KEY` in `.env` before Phase 6. |
+| **B-4** | Non-interactive push auth | Automated shell cannot display GitHub Credential Manager UI if credentials are not cached non-interactively; user pushes manually after each phase. | Low | Run `git push -u origin main` manually if automated push fails. |
 
 ---
 
-## Next Phase: Phase 1 Requirements
+## Next Phase: Phase 2 Requirements
 
-Before starting Phase 1, confirm:
-1. Create a Python virtual environment (`.venv`) inside `e:\NexusOps`.
-2. Decide initial backend dependency set (`fastapi`, `uvicorn`, `pydantic`, `httpx`, `pytest`, etc.) and verify Python 3.13 compatibility.
-3. Optional: provide a GitHub Personal Access Token (`GITHUB_TOKEN`) via `.env` if higher GitHub REST API rate limits are desired (unauthenticated works for basic public repo sync at 60 req/hr).
-4. Scope for Phase 1 implementation:
-   - Backend configuration & `.env.example`
-   - SQLite schema & initialization layer
-   - Provenance response envelope helper (`live_telemetry`, `historical_production`, `test_fixture`)
-   - `/health` endpoint
-   - Service Catalog CRUD + real GitHub REST API metadata sync with caching
-   - Backend unit tests using clearly labeled `test_fixture` payloads
+1. Define reusable, parameterized service templates under `templates/` (e.g., FastAPI microservice, worker service, static frontend) with validated parameter schemas.
+2. Add SQLite tables for deployment requests, rendered config snapshots, and status history.
+3. Implement template listing/validation/dry-run preview and deployment record CRUD endpoints under `/api/v1/templates` and `/api/v1/deployments` (no arbitrary shell execution).
+4. Add unit and API tests covering schema validation, safe rendering, invalid template inputs, and honest `rendered` status when Docker is unavailable.

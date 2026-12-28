@@ -4,7 +4,7 @@
 
 - **Protocol-first agent interoperability**: Agent-to-agent delegation uses the **A2A Python SDK** (real Agent Cards and A2A task/message protocol), and tool/data access uses the **MCP Python SDK** (typed tools, structured responses).
 - **Thin, modular boundaries**: Frontend, FastAPI backend, agents, MCP servers, templates, and monitoring each live in dedicated directories with explicit contracts.
-- **Zero fabricated data**: Every response envelope carries `source` and `provenance` (`live_telemetry`, `historical_production`, or `test_fixture`).
+- **Zero fabricated data**: Every response envelope carries `source` and `provenance` (`live_api`, `live_telemetry`, `historical_production`, or `test_fixture`).
 - **Low operational footprint**: Single-node local execution with SQLite, Prometheus, and Docker Compose — no Kubernetes, Terraform, or Kafka.
 - **Token-budget aware**: LangGraph workflows fetch structured data via MCP first and invoke Gemini/Groq only for planning/routing where needed and concise synthesis.
 
@@ -158,11 +158,14 @@ NexusOps uses the **MCP Python SDK** to decouple agents from raw APIs, filesyste
 Every MCP tool returns a consistent JSON structure:
 ```json
 {
-  "source": "prometheus | github_api | local_docker | alibaba_2021 | unit_fixture",
-  "provenance": "live_telemetry | historical_production | test_fixture",
+  "source": "github_rest_api | prometheus | local_docker | alibaba_2021 | unit_fixture",
+  "provenance": "live_api | live_telemetry | historical_production | test_fixture",
   "collected_at": "ISO-8601 UTC timestamp",
-  "data": {},
-  "warnings": []
+  "cache_status": "live | hit | miss | bypass | none",
+  "source_reference": "URL or endpoint path",
+  "availability": "available | partial | unavailable",
+  "warnings": [],
+  "data": {}
 }
 ```
 If an external dependency is unreachable (e.g., Docker not running, GitHub rate limit hit, Alibaba trace subset not yet downloaded), the tool **returns an explicit error/warning** rather than fabricating values.
