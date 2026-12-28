@@ -78,7 +78,8 @@ flowchart TB
 | `backend/app/api/` | FastAPI Routers | HTTP API layer for catalog, deployments, monitoring proxies, analytics queries, and agent chat/analysis requests. |
 | `backend/app/core/` | Core Infrastructure | Environment config, SQLite connection/session management, logging, Prometheus instrumentation, and provenance envelope helpers. |
 | `backend/app/models/` | Data Models | SQLite schema models for services, template definitions, deployment records, cached repo snapshots, and agent audit logs. |
-| `backend/app/services/` | Domain Services | GitHub API client & cache, reusable template validation/rendering, deployment lifecycle tracking, Prometheus query client, Pandas/NumPy trace aggregation helpers. |
+| `backend/app/services/` | Domain Services | GitHub API client & cache, reusable template validation/rendering, deployment lifecycle tracking, Prometheus query client. |
+| `backend/app/analytics/` | Pure Analytics Layer | FastAPI-independent Alibaba Microservices 2021 HTTP range acquisition, chunked preprocessing, and deterministic Pandas/NumPy analytics (ready for MCP reuse). |
 | `agents/supervisor/` | Supervisor Agent | LangGraph state machine that classifies intent, discovers specialist Agent Cards, delegates subtasks over A2A, aggregates evidence, and returns a cited final answer. |
 | `agents/platform/` | Platform Agent | A2A-compliant server specializing in service catalog lookups, GitHub repo health/metadata, reusable templates, and validated self-service deployment requests via MCP. |
 | `agents/intelligence/` | Intelligence Agent | A2A-compliant server specializing in live Prometheus/local telemetry analysis and Alibaba 2021 historical production workload analysis via MCP. |

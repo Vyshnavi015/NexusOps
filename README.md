@@ -2,7 +2,7 @@
 
 **Agentic AI-Native Internal Developer Platform (IDP)** for developer self-service, live application monitoring, and intelligent operational analysis.
 
-> **Current Status:** Phase 1 (Backend Foundation & Live GitHub Service Catalog) **Complete**. Frontend, MCP, A2A, monitoring, and Alibaba dataset pipelines are scheduled in Phases 2–8.
+> **Current Status:** Phase 2 (Real Production Dataset & Operational Analytics) **Complete**. Frontend, deployment templates, Prometheus monitoring, MCP, and A2A are scheduled next.
 
 ---
 
@@ -121,6 +121,28 @@ curl.exe http://127.0.0.1:8000/api/v1/services
 
 # Sync repository metadata (uses 300s TTL cache; append ?force=true to bypass)
 curl.exe -X POST http://127.0.0.1:8000/api/v1/services/<SERVICE_ID>/sync
+```
+
+---
+
+## Phase 2 Quickstart (Alibaba 2021 Dataset & Analytics)
+
+### 1. Acquire the bounded real production subset (35,000 rows, ~4.5 MiB downloaded)
+
+```powershell
+.\.venv\Scripts\python.exe backend\app\analytics\acquire_alibaba_2021.py --records 35000
+```
+
+See [DATASET.md](DATASET.md) for official source URL, license context, actual CSV schema, SHA-256 checksum, sampling limitations, and documented transformations. Raw and processed trace files remain gitignored.
+
+### 2. Analytics API endpoints (`provenance: "historical_production"`)
+
+```powershell
+curl.exe http://127.0.0.1:8000/api/v1/analytics/dataset
+curl.exe http://127.0.0.1:8000/api/v1/analytics/summary
+curl.exe "http://127.0.0.1:8000/api/v1/analytics/services?page=1&page_size=20&sort_by=cpu_p95&order=desc"
+curl.exe http://127.0.0.1:8000/api/v1/analytics/services/<MSNAME_SERVICE_ID>
+curl.exe "http://127.0.0.1:8000/api/v1/analytics/findings?high_cpu_p95=0.70&high_memory_p95=0.85&limit=20"
 ```
 
 ---

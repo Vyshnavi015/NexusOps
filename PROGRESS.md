@@ -7,9 +7,9 @@ Last updated: `2026-12-28`
 | Phase | Title | Status | Gate / Verification |
 |---|---|---|---|
 | **Phase 0** | Workspace Inspection, Architecture & Documentation | **Completed** | Pushed to `origin/main` (`817974c`) |
-| **Phase 1** | Backend Foundation & Live GitHub Service Catalog | **Completed** | `pip check` clean, `27 passed` (`pytest`), live GitHub smoke test verified on `Vyshnavi015/NexusOps` |
-| **Phase 2** | Self-Service Deployment Engine & Reusable Templates | Not Started | Template validation/render API, deployment audit records in SQLite, tests pass |
-| **Phase 3** | Monitoring Stack (Prometheus & Live Telemetry) | Not Started | `/metrics` scraped by Prometheus, real queries verified (Docker metrics if Docker installed) |
+| **Phase 1** | Backend Foundation & Live GitHub Service Catalog | **Completed** | Pushed to `origin/main` (`aed1f6b`), `27 passed` |
+| **Phase 2** | Real Production Dataset & Operational Analytics | **Completed** | `pip check` clean, `34 passed` (`pytest`), 35,000 real Alibaba 2021 records processed & verified |
+| **Phase 3** | Self-Service Deployment Engine / Monitoring Stack | Not Started | See Phase 3 requirements below |
 | **Phase 4** | Alibaba Microservices 2021 Data Pipeline (Pandas/NumPy) | Not Started | Real trace subset ingested, processed summaries generated, provenance tagged |
 | **Phase 5** | MCP Servers (GitHub, Telemetry, Analytics) | Not Started | Real MCP Python SDK servers verified via MCP client calls |
 | **Phase 6** | Multi-Agent System (LangGraph + A2A Python SDK) | Not Started | Supervisor ↔ Platform/Intelligence real A2A calls + Agent Cards verified |
@@ -63,6 +63,26 @@ Last updated: `2026-12-28`
 
 ---
 
+## Phase 2 — Completed Checklist
+
+- [x] Verified Git status clean and `HEAD == origin/main` (`aed1f6bc6faeba97567d5084c4d5f18226e9dfc3`).
+- [x] Inspected official Alibaba Microservices v2021 repository docs, license context, and HTTP `HEAD` archive sizes (`MSResource_0.tar.gz` = `1,359.53 MiB`, supports `Accept-Ranges: bytes`).
+- [x] Discovered and handled actual `MSResource_0.csv` header (`instance_cpu_usage`, `instance_memory_usage`, `timestamp`, plus unnamed leading index column).
+- [x] Installed `pandas==3.1.2` and `numpy==2.5.5` in `.venv` (Python `3.13.4`), updated `backend/requirements.txt`, verified `pip check` clean.
+- [x] Implemented reusable byte-range acquisition script (`backend/app/analytics/acquire_alibaba_2021.py`) with 100 MiB safety guard and manifest generation.
+- [x] Acquired **35,000** genuine production records (`4.50 MiB` compressed downloaded, `8.24 MiB` extracted CSV, SHA-256 `ccff66b34d9b5e2a2355547e0c493de2c6f42c8f34a4366f6ebc079dabbdf024`).
+- [x] Implemented FastAPI-independent chunked processor (`processor.py`) and deterministic Pandas/NumPy analytics engine (`engine.py`) with explicit `unavailable` states for unsupported metrics (`response_time_ms`, `call_rate_qps`).
+- [x] Implemented endpoints: `GET /api/v1/analytics/dataset`, `/summary`, `/services`, `/services/{service_id}`, `/findings` (all tagged `historical_production`).
+- [x] Ran automated test suite: `pytest backend/tests -v` → **34 passed, 1 warning in 1.80s** (all 27 Phase 1 tests + 7 new Phase 2 test suites).
+- [x] Verified real-data API smoke test: `1,187` unique services, `29,524` instances, `11,413` nodes, `59.5` min span, CPU mean `0.188748` / p95 `0.464450`, Memory mean `0.658493` / p95 `0.843930`, `43` ranked findings (`30` high_utilization, `0` low_utilization, `13` statistical_anomaly).
+- [x] Documented schema, license, checksum, and acquisition steps in `DATASET.md`; updated `PROGRESS.md`, `README.md`, and `ARCHITECTURE.md`.
+
+### Phase 2 Created / Modified Files
+- Created: `DATASET.md`, `backend/app/models/analytics.py`, `backend/app/analytics/{__init__.py,acquire_alibaba_2021.py,processor.py,engine.py}`, `backend/app/api/analytics.py`, `backend/tests/test_analytics.py`
+- Modified: `backend/requirements.txt`, `backend/app/core/config.py`, `backend/app/main.py`, `ARCHITECTURE.md`, `PROGRESS.md`, `README.md`
+
+---
+
 ## Verified Environment Snapshot (2026-12-28)
 
 | Check | Command | Result |
@@ -89,9 +109,9 @@ Last updated: `2026-12-28`
 
 ---
 
-## Next Phase: Phase 2 Requirements
+## Next Phase: Phase 3 Requirements
 
-1. Define reusable, parameterized service templates under `templates/` (e.g., FastAPI microservice, worker service, static frontend) with validated parameter schemas.
-2. Add SQLite tables for deployment requests, rendered config snapshots, and status history.
-3. Implement template listing/validation/dry-run preview and deployment record CRUD endpoints under `/api/v1/templates` and `/api/v1/deployments` (no arbitrary shell execution).
-4. Add unit and API tests covering schema validation, safe rendering, invalid template inputs, and honest `rendered` status when Docker is unavailable.
+*(Note: Phase 2 delivered real Alibaba 2021 dataset integration and deterministic analytics ahead of templates/monitoring. Remaining core platform items are ready to proceed in sequence.)*
+
+1. Confirm next target scope (Self-Service Deployment Templates + SQLite deployment records, or Live Monitoring with FastAPI `/metrics` + Prometheus).
+2. Keep Docker-dependent metrics explicitly marked `unavailable` until Docker Desktop (blocker `B-1`) is installed.

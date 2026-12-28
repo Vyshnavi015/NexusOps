@@ -6,6 +6,7 @@ from typing import AsyncIterator
 
 from fastapi import FastAPI
 
+from app.api.analytics import router as analytics_router
 from app.api.health import router as health_router
 from app.api.services import router as services_router
 from app.core.config import get_settings
@@ -51,6 +52,7 @@ def create_app() -> FastAPI:
     register_exception_handlers(application)
     application.include_router(health_router)
     application.include_router(services_router, prefix=settings.api_prefix)
+    application.include_router(analytics_router, prefix=settings.api_prefix)
     return application
 
 
