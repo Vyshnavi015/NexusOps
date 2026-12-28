@@ -8,8 +8,8 @@ Last updated: `2026-12-28`
 |---|---|---|---|
 | **Phase 0** | Workspace Inspection, Architecture & Documentation | **Completed** | Pushed to `origin/main` (`817974c`) |
 | **Phase 1** | Backend Foundation & Live GitHub Service Catalog | **Completed** | Pushed to `origin/main` (`aed1f6b`), `27 passed` |
-| **Phase 2** | Real Production Dataset & Operational Analytics | **Completed** | `pip check` clean, `34 passed` (`pytest`), 35,000 real Alibaba 2021 records processed & verified |
-| **Phase 3** | Self-Service Deployment Engine / Monitoring Stack | Not Started | See Phase 3 requirements below |
+| **Phase 2** | Real Production Dataset & Operational Analytics | **Completed** | Pushed to `origin/main` (`a2c8350`), `34 passed` |
+| **Phase 3** | Developer Portal & Live Operational Monitoring | **Completed** | `pip check` clean, `38 passed` (`pytest`), `tsc --noEmit && vite build` passed |
 | **Phase 4** | Alibaba Microservices 2021 Data Pipeline (Pandas/NumPy) | Not Started | Real trace subset ingested, processed summaries generated, provenance tagged |
 | **Phase 5** | MCP Servers (GitHub, Telemetry, Analytics) | Not Started | Real MCP Python SDK servers verified via MCP client calls |
 | **Phase 6** | Multi-Agent System (LangGraph + A2A Python SDK) | Not Started | Supervisor ↔ Platform/Intelligence real A2A calls + Agent Cards verified |
@@ -80,6 +80,26 @@ Last updated: `2026-12-28`
 ### Phase 2 Created / Modified Files
 - Created: `DATASET.md`, `backend/app/models/analytics.py`, `backend/app/analytics/{__init__.py,acquire_alibaba_2021.py,processor.py,engine.py}`, `backend/app/api/analytics.py`, `backend/tests/test_analytics.py`
 - Modified: `backend/requirements.txt`, `backend/app/core/config.py`, `backend/app/main.py`, `ARCHITECTURE.md`, `PROGRESS.md`, `README.md`
+
+---
+
+## Phase 3 — Completed Checklist
+
+- [x] Verified Git status clean and `HEAD == origin/main` (`a2c83500ffd50070286e7a84542faf52f39f7f3b`).
+- [x] Verified existing Alibaba 2021 raw/processed files remain intact under `data/`.
+- [x] Installed `prometheus-client==0.27.0` and `psutil==7.2.2` in `.venv`, updated `backend/requirements.txt`, and confirmed `pip check` clean.
+- [x] Implemented bounded-label Prometheus instrumentation (`backend/app/core/metrics.py`), separating monitoring/polling requests from business traffic.
+- [x] Implemented `GET /metrics` (Prometheus exposition) and `GET /api/v1/monitoring/summary` (`provenance: live_telemetry`) with documented metric semantics and graceful fallback when `psutil` is unavailable.
+- [x] Created React + Vite + TypeScript frontend (`frontend/`) with minimal dependencies (`react`, `react-router-dom`, `recharts`, `lucide-react`) and Vite proxy to `http://127.0.0.1:8000`.
+- [x] Implemented exactly four pages: Overview (`/`), Service Catalog (`/services`), Resource Intelligence (`/analytics`), and Live Monitoring (`/monitoring`).
+- [x] Ran full backend test suite: `pytest backend/tests -v` → **38 passed, 1 warning in 2.02s**.
+- [x] Ran frontend TypeScript check & production build: `npm run build` → **succeeded** (`vite v6.4.6`, built in `14.27s`).
+- [ ] Browser automation smoke test: unavailable in this CLI environment; manual verification steps documented in `README.md` and completion report.
+
+### Phase 3 Created / Modified Files
+- Created (backend): `backend/app/core/metrics.py`, `backend/app/models/monitoring.py`, `backend/app/api/monitoring.py`, `backend/tests/test_monitoring.py`
+- Created (frontend): `frontend/{package.json,package-lock.json,tsconfig.json,vite.config.ts,index.html}`, `frontend/src/{main.tsx,App.tsx,index.css,types.ts,api.ts}`, `frontend/src/components/{Layout.tsx,ProvenanceBadge.tsx,StatusViews.tsx}`, `frontend/src/pages/{OverviewPage.tsx,ServiceCatalogPage.tsx,ResourceIntelligencePage.tsx,LiveMonitoringPage.tsx}`
+- Modified: `backend/requirements.txt`, `backend/app/main.py`, `PROGRESS.md`, `README.md`
 
 ---
 

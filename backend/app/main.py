@@ -8,11 +8,13 @@ from fastapi import FastAPI
 
 from app.api.analytics import router as analytics_router
 from app.api.health import router as health_router
+from app.api.monitoring import router as monitoring_router
 from app.api.services import router as services_router
 from app.core.config import get_settings
 from app.core.database import init_database
 from app.core.errors import register_exception_handlers
 from app.core.logging import configure_logging
+from app.core.metrics import MetricsCollector, create_metrics_middleware
 
 logger = logging.getLogger(__name__)
 
@@ -49,8 +51,11 @@ def create_app() -> FastAPI:
         redoc_url="/redoc",
         lifespan=lifespan,
     )
+    application.state.metrics = MetricsCollector()
+    application.middleware("http")(create_metrics_middleware(application.state.metrics))
     register_exception_handlers(application)
     application.include_router(health_router)
+    application.include_router(monitoring_router)
     application.include_router(services_router, prefix=settings.api_prefix)
     application.include_router(analytics_router, prefix=settings.api_prefix)
     return application

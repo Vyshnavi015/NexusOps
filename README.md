@@ -2,7 +2,7 @@
 
 **Agentic AI-Native Internal Developer Platform (IDP)** for developer self-service, live application monitoring, and intelligent operational analysis.
 
-> **Current Status:** Phase 2 (Real Production Dataset & Operational Analytics) **Complete**. Frontend, deployment templates, Prometheus monitoring, MCP, and A2A are scheduled next.
+> **Current Status:** Phase 3 (Developer Portal & Live Operational Monitoring) **Complete**. MCP servers, A2A multi-agent system, deployment templates, and Docker Compose are scheduled in subsequent phases.
 
 ---
 
@@ -143,6 +143,36 @@ curl.exe http://127.0.0.1:8000/api/v1/analytics/summary
 curl.exe "http://127.0.0.1:8000/api/v1/analytics/services?page=1&page_size=20&sort_by=cpu_p95&order=desc"
 curl.exe http://127.0.0.1:8000/api/v1/analytics/services/<MSNAME_SERVICE_ID>
 curl.exe "http://127.0.0.1:8000/api/v1/analytics/findings?high_cpu_p95=0.70&high_memory_p95=0.85&limit=20"
+```
+
+---
+
+## Phase 3 Quickstart (Developer Portal & Live Monitoring)
+
+### 1. Start the FastAPI backend
+
+```powershell
+.\.venv\Scripts\uvicorn.exe app.main:app --app-dir backend --host 127.0.0.1 --port 8000 --reload
+```
+
+### 2. Install frontend packages and start Vite dev server
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+- Developer Portal: `http://localhost:5173`
+- Pages: Overview (`/`), Service Catalog (`/services`), Resource Intelligence (`/analytics`), Live Monitoring (`/monitoring`)
+- Live Monitoring API: `GET http://127.0.0.1:8000/api/v1/monitoring/summary` (`provenance: "live_telemetry"`)
+- Prometheus exposition: `GET http://127.0.0.1:8000/metrics`
+
+### 3. Typecheck and build the frontend
+
+```powershell
+cd frontend
+npm run build
 ```
 
 ---
