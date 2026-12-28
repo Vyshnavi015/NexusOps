@@ -30,6 +30,11 @@ Agent Card discovery: `GET /.well-known/agent-card.json` on each specialist serv
 .\.venv\Scripts\python.exe agents\supervisor\supervisor.py combined_operational_assessment
 ```
 
+## Verified End-to-End Smoke Test Results
+- `platform_health_report`: `completed` (`21,329.39 ms`), provenances `["live_api", "live_telemetry"]`, `TASK_STATE_COMPLETED`
+- `historical_resource_analysis`: `completed` (`27,907.72 ms`), provenances `["historical_production", "live_telemetry"]`, `TASK_STATE_COMPLETED`
+- `combined_operational_assessment`: `completed` (`36,352.45 ms`), provenances `["historical_production", "live_api", "live_telemetry"]`, both tasks `TASK_STATE_COMPLETED`
+
 ## End-to-end Smoke Test
 ```powershell
 .\.venv\Scripts\python.exe scripts\smoke_test_mcp_a2a.py

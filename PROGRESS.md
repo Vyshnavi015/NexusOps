@@ -11,7 +11,7 @@ Last updated: `2026-12-28`
 | **Phase 2** | Real Production Dataset & Operational Analytics | **Completed** | Pushed to `origin/main` (`a2c8350`), `34 passed` |
 | **Phase 3** | Developer Portal & Live Operational Monitoring | **Completed** | Pushed to `origin/main` (`b51e58d`), `38 passed`, frontend build passed |
 | **Phase 4** | MCP Tool Servers (GitHub, Telemetry, Analytics) | **Completed** | `mcp==2.4.1`, all 11 tools verified via real stdio `ClientSession` (`list_tools` & `call_tool`) |
-| **Phase 5** | A2A Multi-Agent Layer (Platform, Intelligence, Supervisor) | **Completed (with noted SDK runtime issue)** | `a2a-sdk==1.4.1`, Agent Cards verified via `/.well-known/agent-card.json`; see smoke test notes |
+| **Phase 5** | A2A Multi-Agent Layer (Platform, Intelligence, Supervisor) | **Completed** | `a2a-sdk==1.4.1`, all 3 workflows `TASK_STATE_COMPLETED`, `43 passed` |
 | **Phase 6** | Multi-Agent System (LangGraph + A2A Python SDK) | Not Started | Supervisor ↔ Platform/Intelligence real A2A calls + Agent Cards verified |
 | **Phase 7** | React + Vite Frontend Dashboard & Integration | Not Started | All 5 views connected to real APIs with provenance badges, production build passes |
 | **Phase 8** | Docker Compose, GitHub Actions CI & Optional AWS EC2 | Not Started | Compose stack boots end-to-end, CI workflow green, optional EC2 notes verified |
